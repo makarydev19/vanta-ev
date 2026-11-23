@@ -1,0 +1,426 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------ */
+/* Design tokens (DESIGN.md §2)                                         */
+/* ------------------------------------------------------------------ */
+
+:root {
+  /* colour */
+  --c-void: #08090b;
+  --c-graphite: #101216;
+  --c-panel: #171a1f;
+  --c-line: #2a3038;
+  --c-line-strong: #3a414c;
+  --c-steel: #6b7380;
+  --c-mute: #8b93a0;
+  --c-silver: #c3c9d2;
+  --c-white: #eef1f5;
+  --c-cyan: #5ce1ff;
+  --c-cyan-deep: #00a6cf;
+  --c-cyan-glow: rgba(92, 225, 255, 0.14);
+
+  /* default car paint (Umbra Black) */
+  --paint-base: #0e0f12;
+  --paint-hi: #2a2e35;
+
+  /* fluid type */
+  --fs-mega: clamp(4.5rem, 1.18rem + 13.65vw, 13.5rem);
+  --fs-h1: clamp(2.25rem, 1.19rem + 4.37vw, 5.125rem);
+  --fs-h2: clamp(1.625rem, 1.07rem + 2.29vw, 3.125rem);
+  --fs-h3: clamp(1.125rem, 0.91rem + 0.86vw, 1.6875rem);
+  --fs-stat: clamp(2.25rem, 1.2rem + 2.6vw, 3.5rem);
+  --fs-lead: clamp(1.125rem, 1.03rem + 0.38vw, 1.375rem);
+  --fs-body: clamp(1rem, 0.95rem + 0.19vw, 1.125rem);
+  --fs-small: 0.875rem;
+  --fs-mono: clamp(0.6875rem, 0.64rem + 0.19vw, 0.8125rem);
+
+  /* spacing (4/8) */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --s-8: 64px;
+  --s-9: 96px;
+  --s-10: 128px;
+  --s-11: 192px;
+  --section-y: clamp(96px, 5.7rem + 6vw, 192px);
+
+  /* grid */
+  --cols: 4;
+  --gutter: 16px;
+  --margin: 20px;
+  --header-h: 56px;
+
+  /* radii */
+  --r-0: 0;
+  --r-xs: 2px;
+  --r-pill: 999px;
+
+  /* motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.76, 0, 0.24, 1);
+  --ease-soft: cubic-bezier(0.25, 1, 0.5, 1);
+  --d-xs: 120ms;
+  --d-s: 200ms;
+  --d-m: 400ms;
+  --d-l: 700ms;
+  --d-xl: 1200ms;
+  --d-xxl: 1800ms;
+
+  color-scheme: dark;
+}
+
+@media (min-width: 48rem) {
+  :root {
+    --cols: 8;
+    --gutter: 24px;
+    --margin: 40px;
+  }
+}
+@media (min-width: 64rem) {
+  :root {
+    --cols: 12;
+    --gutter: 24px;
+    --margin: 56px;
+    --header-h: 72px;
+  }
+}
+@media (min-width: 90rem) {
+  :root {
+    --gutter: 32px;
+    --margin: 80px;
+  }
+}
+
+/* Registered so the headline light sweep can be tweened (§4.2) */
+@property --sweep {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 50%;
+}
+
+@theme {
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 90rem;
+
+  --color-void: #08090b;
+  --color-graphite: #101216;
+  --color-panel: #171a1f;
+  --color-line: #2a3038;
+  --color-line-strong: #3a414c;
+  --color-steel: #6b7380;
+  --color-mute: #8b93a0;
+  --color-silver: #c3c9d2;
+  --color-white: #eef1f5;
+  --color-cyan: #5ce1ff;
+  --color-cyan-deep: #00a6cf;
+  --color-cyan-glow: rgba(92, 225, 255, 0.14);
+
+  --text-mega: clamp(4.5rem, 1.18rem + 13.65vw, 13.5rem);
+  --text-mega--line-height: 0.86;
+  --text-h1: clamp(2.25rem, 1.19rem + 4.37vw, 5.125rem);
+  --text-h1--line-height: 0.98;
+  --text-h2: clamp(1.625rem, 1.07rem + 2.29vw, 3.125rem);
+  --text-h2--line-height: 1.05;
+  --text-h3: clamp(1.125rem, 0.91rem + 0.86vw, 1.6875rem);
+  --text-h3--line-height: 1.2;
+  --text-stat: clamp(2.25rem, 1.2rem + 2.6vw, 3.5rem);
+  --text-stat--line-height: 0.9;
+  --text-lead: clamp(1.125rem, 1.03rem + 0.38vw, 1.375rem);
+  --text-lead--line-height: 1.5;
+  --text-body: clamp(1rem, 0.95rem + 0.19vw, 1.125rem);
+  --text-body--line-height: 1.6;
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.5;
+  --text-mono: clamp(0.6875rem, 0.64rem + 0.19vw, 0.8125rem);
+  --text-mono--line-height: 1.4;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.76, 0, 0.24, 1);
+  --ease-soft: cubic-bezier(0.25, 1, 0.5, 1);
+
+  --radius-xs: 2px;
+  --radius-pill: 999px;
+}
+
+@theme inline {
+  --font-display: var(--font-michroma), "Arial Black", sans-serif;
+  --font-body: var(--font-inter-tight), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+}
+
+/* ------------------------------------------------------------------ */
+/* Base                                                                 */
+/* ------------------------------------------------------------------ */
+
+@layer base {
+  html {
+    background: var(--c-void);
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--c-void);
+    color: var(--c-silver);
+    font-family: var(--font-body);
+    font-size: var(--fs-body);
+    line-height: 1.6;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+  ::selection {
+    background: var(--c-cyan);
+    color: var(--c-void);
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    color: var(--c-white);
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+  }
+  :focus-visible {
+    outline: 2px solid var(--c-cyan);
+    outline-offset: 3px;
+    border-radius: inherit;
+  }
+  [id] {
+    scroll-margin-top: 72px;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Layout primitives                                                    */
+/* ------------------------------------------------------------------ */
+
+@layer components {
+  .container-v {
+    width: 100%;
+    max-width: 1600px;
+    margin-inline: auto;
+    padding-inline: var(--margin);
+  }
+
+  .grid-v {
+    display: grid;
+    grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+    column-gap: var(--gutter);
+  }
+
+  .section-y {
+    padding-block: var(--section-y);
+  }
+
+  .mono {
+    font-family: var(--font-mono);
+    font-size: var(--fs-mono);
+    line-height: 1.4;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .display {
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+  }
+
+  .measure {
+    max-width: 62ch;
+  }
+
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Outline display text */
+  .text-outline {
+    color: transparent;
+    -webkit-text-stroke: 1px var(--c-line-strong);
+  }
+
+  /* Headline light sweep — driven by --sweep (0% → 100%) */
+  .sweep-text {
+    color: transparent;
+    background-image: linear-gradient(
+      100deg,
+      transparent 0 40%,
+      var(--c-white) 50%,
+      transparent 60%
+    );
+    background-size: 300% 100%;
+    background-position: calc(100% - var(--sweep)) 0;
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
+
+  /* Blueprint grid (§4.6) */
+  .blueprint-grid {
+    background-image:
+      linear-gradient(var(--c-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--c-line) 1px, transparent 1px);
+    background-size: 80px 80px;
+    background-position: center center;
+    opacity: 0.25;
+    -webkit-mask-image: radial-gradient(ellipse at 50% 60%, #000 30%, transparent 75%);
+    mask-image: radial-gradient(ellipse at 50% 60%, #000 30%, transparent 75%);
+  }
+
+  /* Glow cards: JS sets --gx/--gy on pointermove (animation agent) */
+  .glow-card {
+    position: relative;
+    isolation: isolate;
+    transition:
+      border-color var(--d-s) var(--ease-soft),
+      box-shadow var(--d-m) var(--ease-soft);
+  }
+  .glow-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(
+      240px at var(--gx, 50%) var(--gy, 50%),
+      rgba(92, 225, 255, 0.1),
+      transparent 70%
+    );
+    opacity: 0;
+    transition: opacity var(--d-m) var(--ease-soft);
+  }
+  @media (hover: hover) {
+    .glow-card:hover {
+      border-color: var(--c-line-strong);
+      box-shadow:
+        0 0 0 1px rgba(92, 225, 255, 0),
+        0 20px 60px -30px var(--c-cyan-glow);
+    }
+    .glow-card:hover::before {
+      opacity: 1;
+    }
+  }
+
+  /* Underline that scales from the left (nav, footer links) */
+  .link-underline {
+    position: relative;
+  }
+  .link-underline::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -4px;
+    height: 1px;
+    background: var(--c-cyan);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform var(--d-s) var(--ease-soft);
+  }
+  @media (hover: hover) {
+    .link-underline:hover::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+  }
+  .link-underline[aria-current="true"]::after,
+  .link-underline:focus-visible::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+
+  /* Hide the scrollbar of the static (no-JS) horizontal feature track */
+  .scroll-x-thin {
+    scrollbar-width: thin;
+    scrollbar-color: var(--c-line-strong) transparent;
+  }
+}
+
+/* SVG draw-in helpers */
+.hud-flow {
+  stroke-dasharray: 2 10;
+}
+
+/* ------------------------------------------------------------------ */
+/* Reduced motion (§5.10)                                               */
+/* ------------------------------------------------------------------ */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .allow-color-transition,
+  .allow-color-transition stop {
+    transition-duration: 200ms !important;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Animation support (animation agent)                                  */
+/* ------------------------------------------------------------------ */
+
+/* Pre-hydration veil for the hero intro (class set by an inline head script,
+   removed by GSAP once start states are applied). Failsafe: if JS never
+   arrives, the layers fade back in after 3s. */
+@media (prefers-reduced-motion: no-preference) {
+  html.anim-pending [data-pin="hero"] > * {
+    opacity: 0;
+    animation: anim-failsafe 0.6s ease 3s forwards;
+  }
+}
+@keyframes anim-failsafe {
+  to {
+    opacity: 1;
+  }
+}
+
+/* Feature visual dash loops, toggled while the panel is in view */
+.is-flowing {
+  animation: dash-flow 1.2s linear infinite;
+}
+[data-wheel-flow].is-flowing {
+  --flow-dist: -36;
+}
+@keyframes dash-flow {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: var(--flow-dist, -48);
+  }
+}
+
+/* Headline fit: Michroma is very wide, so a single long word ("EXOSKELETON",
+   "INSTRUMENT.") can exceed its column. Inside an @container, cap the size so
+   the longest word fits; SplitText would otherwise break it mid-word.
+   Unlayered on purpose so it wins over the text-h1 / text-h2 utilities. */
+.fit-h1 {
+  font-size: min(var(--text-h1), 9.6cqi);
+}
+.fit-h2 {
+  font-size: min(var(--text-h2), 9cqi);
+}
+
+/* SplitText line masks: give descenders / stroke a little room */
+.split-line {
+  padding-block: 0.06em;
+  margin-block: -0.06em;
+}
+
+/* Active nav link: the shared Framer underline (layoutId="nav-underline")
+   replaces the static CSS one */
+[data-nav-link][aria-current="true"]:not(:hover):not(:focus-visible)::after {
+  transform: scaleX(0);
+}
