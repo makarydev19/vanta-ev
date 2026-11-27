@@ -1,10 +1,10 @@
-/** Fixed full-page film grain (§2.5). Decorative. */
+/** Fixed full-page film grain (§2.5). Decorative. Touch devices drop the blend mode (`.noise-overlay`). */
 export function NoiseOverlay({ opacity = 0.035 }: { opacity?: number }) {
   return (
     <svg
       aria-hidden="true"
       focusable="false"
-      className="pointer-events-none fixed inset-0 z-[60] h-full w-full mix-blend-overlay"
+      className="noise-overlay pointer-events-none fixed inset-0 z-[60] h-full w-full mix-blend-overlay"
       style={{ opacity }}
     >
       <filter id="vanta-noise">

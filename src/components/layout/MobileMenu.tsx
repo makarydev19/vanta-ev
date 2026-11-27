@@ -75,7 +75,9 @@ export function MobileMenu({ open, onClose, links, cta }: Props) {
       aria-label="Menu"
       data-mobile-menu=""
       data-open={open ? "true" : "false"}
-      className="fixed inset-0 z-[70] flex flex-col bg-void lg:hidden"
+      // Short (landscape) screens: the panel scrolls natively while the page is locked and Lenis stopped.
+      data-lenis-prevent=""
+      className="fixed inset-0 z-[70] flex flex-col overflow-y-auto overscroll-contain bg-void lg:hidden"
     >
       <div className="container-v flex h-[var(--header-h)] shrink-0 items-center justify-between">
         <a href="#top" onClick={onClose} className="display text-[18px] tracking-[0.32em] text-white">

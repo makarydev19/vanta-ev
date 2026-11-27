@@ -40,6 +40,8 @@ export function heroAnimation(section: HTMLElement, cond: MQConditions) {
   // hero — don't hide it again, just skip the intro.
   const late = performance.now() > 2800;
   let split: SplitText | null = null;
+  let cueLoop: gsap.core.Timeline | null = null;
+  let cueIO: IntersectionObserver | null = null;
   const intro = gsap.timeline({ paused: true, defaults: { ease: "expo.out" } });
 
   if (!late) {
@@ -67,12 +69,16 @@ export function heroAnimation(section: HTMLElement, cond: MQConditions) {
       .add(() => {
         if (!cue) return;
         // pulse: grow from top, retract to bottom, loop
-        gsap
+        cueLoop = gsap
           .timeline({ repeat: -1, repeatDelay: 0.2 })
           .set(cue, { transformOrigin: "50% 100%" })
           .to(cue, { scaleY: 0, duration: 0.8, ease: "sine.inOut" })
           .set(cue, { transformOrigin: "50% 0%" })
           .to(cue, { scaleY: 1, duration: 0.8, ease: "sine.inOut" });
+        // Only while the cue is on screen: an endless loop forces a style + paint + commit every
+        // frame, wherever the user is on the page.
+        cueIO = new IntersectionObserver(([e]) => (e.isIntersecting ? cueLoop?.resume() : cueLoop?.pause()));
+        cueIO.observe(cue);
       });
   }
   releaseVeil();
@@ -119,6 +125,7 @@ export function heroAnimation(section: HTMLElement, cond: MQConditions) {
 
   return () => {
     fallback.kill();
+    cueIO?.disconnect();
     split?.revert();
   };
 }

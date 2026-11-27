@@ -762,3 +762,11 @@ All motion lives in `src/animations/`. The static markup stays the reduced-motio
 - Configurator mobile sticky bar: the IntersectionObserver uses `rootMargin: -20% 0px` instead of `threshold: 0.2`. The old setting never re-fired on exit, so the bar stayed over the Reserve section.
 - Swatches: Motion gives `whileTap` targets `tabindex=0`. The aria-hidden swatch spans were therefore 5 extra tab stops, and they now have `tabIndex={-1}`.
 - Removed the unused duplicate `public/icon.svg` (the app icon is `src/app/icon.svg`).
+
+## Mobile reliability + performance pass
+Tested on the prod build with Playwright (iPhone 13 / Pixel 7, `page.tap`, CPU ×4, CDP touch flicks, rAF frame log + long-task observer). The menu already worked in every scenario: it is a sibling of the transformed header, not a child. Scrolling was already fairly light. iPhone 13: frames over 33ms went from 51 to 28, and main-thread task time from 14.0s to 13.4s.
+- **Hero scroll-cue pulse pauses off screen** (IntersectionObserver). It was the only endless loop running everywhere on the page, and it forced a style + paint + commit on every frame.
+- **Lenis is skipped on touch devices** (`(hover: none) and (pointer: coarse)`). Without `syncTouch` it never smoothed touch; it only added non-passive touch listeners and `<html>` class churn. Without Lenis, `scrollToTarget` uses native smooth scroll, or an instant jump with reduced motion.
+- **The noise overlay has no `mix-blend-mode` on touch devices** (plain alpha 0.025).
+- **Manifesto scrub on mobile** now runs `top 88%` → `bottom 30%`, about 620px on a phone (was about 390px, which one flick crossed, so the 14 words appeared at once). **Footer charge bar** below desktop now runs to `max`, about 350px (was about 60px, so it jumped from 0 to 100% in one flick). Desktop is unchanged.
+- **Mobile menu panel** gets `overflow-y-auto overscroll-contain` and `data-lenis-prevent`, so it scrolls on short landscape screens.

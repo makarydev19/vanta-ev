@@ -7,7 +7,10 @@ import { gsap, MQ, ScrollTrigger } from "./gsap";
 
 /**
  * Lenis smooth scroll (§5.0) driven by the GSAP ticker so ScrollTrigger and
- * Lenis share one clock. Disabled under prefers-reduced-motion (native scroll).
+ * Lenis share one clock. Disabled under prefers-reduced-motion (native scroll), and on touch-first
+ * devices: without `syncTouch` Lenis never smoothed touch there, it only added non-passive window
+ * touch listeners (every touch scroll waited on the main thread) and an <html> class rewrite (full
+ * style recalc) at each scroll start / stop.
  * Also owns in-page anchor navigation (`a[href^="#"]`) so every link eases
  * with Lenis instead of jumping.
  */
@@ -45,7 +48,8 @@ export function scrollToTarget(target: HTMLElement | number, opts: { duration?: 
       : isTop
         ? 0
         : target.getBoundingClientRect().top + window.scrollY + offset - (parseFloat(getComputedStyle(target).scrollMarginTop) || 0);
-  window.scrollTo({ top: y, behavior: "auto" });
+  // No Lenis: touch devices get a native eased scroll, reduced motion jumps
+  window.scrollTo({ top: y, behavior: window.matchMedia(MQ.reduce).matches ? "auto" : "smooth" });
 }
 
 export function LenisProvider({ children }: { children: ReactNode }) {
@@ -54,6 +58,7 @@ export function LenisProvider({ children }: { children: ReactNode }) {
   // Smooth scroll — only when motion is allowed
   useEffect(() => {
     const mq = window.matchMedia(MQ.reduce);
+    if (window.matchMedia("(hover: none) and (pointer: coarse)").matches) return;
     let raf: ((time: number) => void) | null = null;
 
     const start = () => {

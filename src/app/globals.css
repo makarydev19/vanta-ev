@@ -424,3 +424,12 @@
 [data-nav-link][aria-current="true"]:not(:hover):not(:focus-visible)::after {
   transform: scaleX(0);
 }
+
+/* Perf on touch devices: a full-viewport fixed layer with mix-blend-mode makes the compositor
+   blend the whole screen on every scroll frame. Plain alpha keeps the grain texture. */
+@media (hover: none) and (pointer: coarse) {
+  .noise-overlay {
+    mix-blend-mode: normal;
+    opacity: 0.025 !important;
+  }
+}
